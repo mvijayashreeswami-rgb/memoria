@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEMORIA — A Private Archive of One Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- OPENING SCREEN -->
+  <section id="openingScreen" class="fullscreen-gate">
+    <svg class="deco-svg deco-tl" viewBox="0 0 120 120" fill="none">
+      <path d="M60 12 C42 22 36 44 48 64 C32 58 22 44 26 28 C12 48 22 82 54 90 C78 96 98 76 96 52 C82 68 58 64 52 44 C48 30 52 18 60 12Z" stroke="currentColor" stroke-width="0.9"/>
+      <circle cx="88" cy="24" r="1.8" fill="currentColor"/>
+      <circle cx="102" cy="38" r="1" fill="currentColor"/>
+    </svg>
+    <div class="opening-inner">
+      <p class="eyebrow">A PRIVATE ARCHIVE OF ONE LIFE</p>
+      <h1 class="display-title">MEMORIA</h1>
+      <p class="opening-quote">“Every life leaves a story.”</p>
+      <button id="enterWorldBtn" class="btn-gold">[ ENTER MY WORLD ]</button>
+    </div>
+    <svg class="deco-svg deco-br" viewBox="0 0 140 140" fill="none">
+      <path d="M70 128 C70 92 48 68 22 52 C48 56 64 70 70 96 C76 70 92 56 118 52 C92 68 70 92 70 128Z" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M70 128 L70 28" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4"/>
+      <circle cx="70" cy="20" r="2.2" stroke="currentColor" stroke-width="0.9"/>
+    </svg>
+  </section>
+
+  <!-- LOCK / SETUP SCREEN -->
+  <section id="lockScreen" class="fullscreen-gate hidden">
+    <div class="lock-card">
+      <svg class="lock-icon" viewBox="0 0 48 48" fill="none">
+        <rect x="11" y="21" width="26" height="19" rx="4" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M16 21V15a8 8 0 0 1 16 0v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="24" cy="30" r="2.2" fill="currentColor"/>
+      </svg>
+      <p class="eyebrow" id="lockModeLabel">ARCHIVE SEALED</p>
+      <h2 class="serif-h2" id="lockHeading">Enter Your Passphrase</h2>
+      <p class="muted small" id="lockSub">Derived with PBKDF2 (250k) & encrypted locally with AES-256-GCM.</p>
+      <input type="password" id="lockPassInput" class="input-line" placeholder="Passphrase (min 6 chars)" autocomplete="current-password" />
+      <input type="password" id="lockConfirmInput" class="input-line hidden" placeholder="Confirm passphrase" autocomplete="new-password" />
+      <button id="lockSubmitBtn" class="btn-gold full-w">Unlock Archive</button>
+      <p id="lockError" class="error-text"></p>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <span class="brand-mark">MEMORIA</span>
+          <button id="collapseSidebarBtn" class="icon-btn" title="Collapse sidebar">⟨</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="globalSearchInput" class="search-input" placeholder="Search the archive..." />
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="home"><span>⌂</span><span class="nav-label">Home</span></button>
+        <button class="nav-item" data-view="letters"><span>✉</span><span class="nav-label">01 · Letters Forward</span></button>
+        <button class="nav-item" data-view="gallery"><span>◫</span><span class="nav-label">02 · Keepsake Gallery</span></button>
+        <button class="nav-item" data-view="little"><span>✦</span><span class="nav-label">03 · Little Things</span></button>
+        <button class="nav-item" data-view="voice"><span>◎</span><span class="nav-label">04 · Voice Notes</span></button>
+        <button class="nav-item" data-view="versions"><span>◒</span><span class="nav-label">05 · Versions of Me</span></button>
+        <button class="nav-item" data-view="dreams"><span>☾</span><span class="nav-label">06 · Dreamscape</span></button>
+        <button class="nav-item" data-view="future"><span>✧</span><span class="nav-label">07 · Dear Future</span></button>
+        <button class="nav-item" data-view="portrait"><span>◈</span><span class="nav-label">08 · Self Portrait</span></button>
+        <button class="nav-item" data-view="world"><span>❖</span><span class="nav-label">09 · The World Within</span></button>
+        <button class="nav-item" data-view="milestones"><span>♛</span><span class="nav-label">10 · Milestones</span></button>
+        <button class="nav-item" data-view="archive"><span>▤</span><span class="nav-label">11 · Memory Archive</span></button>
+        <button class="nav-item" data-view="echoes"><span>♪</span><span class="nav-label">12 · Echoes</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-view="settings"><span>⚙</span><span class="nav-label">Settings</span></button>
+        <button id="manualLockBtn" class="nav-item"><span>⚿</span><span class="nav-label">Lock Now</span></button>
+        <div class="profile-chip">
+          <img id="sidebarAvatar" class="avatar-img" alt="" />
+          <div class="profile-meta">
+            <strong id="sidebarName">Archivist</strong>
+            <span class="muted tiny">Private Vault</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="mobile-bar">
+        <button id="mobileMenuBtn" class="icon-btn">☰</button>
+        <span class="brand-mark">MEMORIA</span>
+        <button id="mobileLockBtn" class="icon-btn">⚿</button>
+      </header>
+
+      <div id="searchResultsPanel" class="card hidden">
+        <div class="row-between">
+          <h3 class="serif-h3">Search Results</h3>
+          <button id="closeSearchBtn" class="btn-ghost small">Close</button>
+        </div>
+        <div id="searchResultsList" class="stack-sm"></div>
+      </div>
+
+      <section id="viewContainer" class="view-container"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
