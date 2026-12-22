@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEMORIA — A Private Archive of One Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #12100e;
+      --surface: #1b1714;
+      --surface-2: #241e1a;
+      --border: rgba(212, 187, 145, 0.16);
+      --text: #efe7d8;
+      --muted: #9e917e;
+      --accent: #c8a263;
+      --accent-soft: rgba(200, 162, 99, 0.14);
+      --olive: #3a3f30;
+      --espresso: #2b211a;
+      --danger: #b85c5c;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "DM Sans", -apple-system, sans-serif;
+      --base-size: 15px;
+      --radius: 14px;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f1e8;
+      --surface: #fffdf8;
+      --surface-2: #efe7d9;
+      --border: rgba(68, 52, 36, 0.15);
+      --text: #27211c;
+      --muted: #6e6253;
+      --accent: #8c6a32;
+      --accent-soft: rgba(140, 106, 50, 0.12);
+      --olive: #e0e3d5;
+      --espresso: #ede3d3;
+      --shadow: 0 14px 30px rgba(42, 31, 20, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--base-size);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .film-grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.85rem; }
+    .tiny { font-size: 0.74rem; }
+    .full-w { width: 100%; }
+
+    h1, h2, h3, .serif-h2, .serif-h3, .display-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .display-title { font-size: clamp(3.4rem, 10vw, 6.2rem); letter-spacing: 0.16em; color: var(--text); }
+    .serif-h2 { font-size: 2rem; line-height: 1.15; }
+    .serif-h3 { font-size: 1.38rem; line-height: 1.25; }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+
+    /* Gates */
+    .fullscreen-gate {
+      position: fixed; inset: 0; z-index: 500; background: var(--bg);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .opening-inner { text-align: center; max-width: 560px; animation: fadeUp 1.1s ease; }
+    .opening-quote { font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; color: var(--muted); margin: 12px 0 34px; }
+    .deco-svg { position: absolute; width: 150px; height: 150px; color: var(--accent); opacity: 0.28; }
+    .deco-tl { top: 24px; left: 24px; }
+    .deco-br { bottom: 24px; right: 24px; }
+
+    .lock-card {
+      width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 36px 28px; text-align: center; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px; animation: fadeUp 0.5s ease;
+    }
+    .lock-icon { width: 46px; height: 46px; color: var(--accent); margin: 0 auto; }
+    .error-text { color: var(--danger); font-size: 0.84rem; min-height: 1.2em; }
+
+    /* Buttons & Inputs */
+    button { font-family: inherit; cursor: pointer; border: none; transition: all 0.18s ease; }
+    .btn-gold {
+      background: transparent; color: var(--accent); border: 1px solid var(--accent);
+      padding: 11px 22px; border-radius: 999px; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .btn-gold:hover { background: var(--accent); color: #12100e; }
+    .btn-solid {
+      background: var(--accent); color: #14110f; padding: 10px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 0.86rem;
+    }
+    .btn-solid:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.84rem;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger { background: rgba(184, 92, 92, 0.14); color: #e28e8e; border: 1px solid rgba(184, 92, 92, 0.35); padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; }
+    .icon-btn { background: transparent; color: var(--muted); font-size: 1.15rem; padding: 6px; border-radius: 8px; }
+    .icon-btn:hover { color: var(--accent); background: var(--accent-soft); }
+
+    .input, .input-line, select, textarea {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px;
+      font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    .input:focus, textarea:focus, select:focus, .input-line:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 92px; }
+
+    /* Shell */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 268px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; padding: 18px 14px; gap: 14px;
+      position: sticky; top: 0; height: 100vh; transition: width 0.25s ease;
+    }
+    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed .nav-label, .sidebar.collapsed .search-wrap, .sidebar.collapsed .profile-meta, .sidebar.collapsed .brand-mark { display: none; }
+
+    .brand-row { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+    .brand-mark { font-family: var(--font-serif); font-size: 1.45rem; letter-spacing: 0.18em; color: var(--accent); }
+    .search-input { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; font-size: 0.84rem; outline: none; }
+
+    .nav-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; gap: 11px; padding: 9px 12px;
+      border-radius: 10px; background: transparent; color: var(--muted); text-align: left; font-size: 0.86rem;
+    }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+
+    .sidebar-footer { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .profile-chip { display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
+    .avatar-img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--accent); background: var(--surface-2); }
+    .profile-meta { display: flex; flex-direction: column; line-height: 1.2; font-size: 0.84rem; }
+
+    .main-area { flex: 1; min-width: 0; padding: 28px 34px 60px; max-width: 1180px; margin: 0 auto; width: 100%; }
+    .mobile-bar { display: none; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+    .page-header { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 9px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+    }
+    .card:hover { border-color: rgba(200, 162, 99, 0.34); }
+    .polaroid {
+      background: #f4efe6; color: #2b241e; padding: 10px 10px 26px; border-radius: 4px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.28); transform: rotate(-0.8deg); transition: transform 0.2s ease;
+    }
+    .polaroid:nth-child(even) { transform: rotate(0.9deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.015); }
+    .polaroid img, .polaroid video { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 2px; background: #1e1915; }
+
+    .sticker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 6px;
+      background: #f4efe6; color: #2b211a;
+      border: 1.5px dashed rgba(140, 106, 50, 0.55);
+      box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.28);
+      transform: rotate(-1.5deg); cursor: pointer; user-select: none; margin: 2px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .sticker:nth-child(even) { transform: rotate(1.4deg); }
+    .sticker:hover { transform: rotate(0deg) scale(1.06); box-shadow: 3px 6px 14px rgba(0, 0, 0, 0.35); }
+    .sticker:has(input:checked) {
+      background: var(--accent); color: #14110f;
+      border-style: solid; border-color: #fff6e5;
+      transform: rotate(0deg) scale(1.06);
+    }
+
+    .badge { display: inline-block; font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 0.78rem; margin-top: 10px; }
+    .cal-day { padding: 6px 0; border-radius: 6px; color: var(--muted); }
+    .cal-day.today { background: var(--accent); color: #14110f; font-weight: 700; }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 900; background: var(--surface-2);
+      color: var(--accent); border: 1px solid var(--accent); padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 920px) {
+      .sidebar { position: fixed; left: -280px; z-index: 400; transition: left 0.25s ease; }
+      .sidebar.open { left: 0; }
+      .mobile-bar { display: flex; }
+      .main-area { padding: 18px 16px 60px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- OPENING SCREEN -->
+  <section id="openingScreen" class="fullscreen-gate">
+    <svg class="deco-svg deco-tl" viewBox="0 0 120 120" fill="none">
+      <path d="M60 12 C42 22 36 44 48 64 C32 58 22 44 26 28 C12 48 22 82 54 90 C78 96 98 76 96 52 C82 68 58 64 52 44 C48 30 52 18 60 12Z" stroke="currentColor" stroke-width="0.9"/>
+      <circle cx="88" cy="24" r="1.8" fill="currentColor"/>
+      <circle cx="102" cy="38" r="1" fill="currentColor"/>
+    </svg>
+    <div class="opening-inner">
+      <p class="eyebrow">A PRIVATE ARCHIVE OF ONE LIFE</p>
+      <h1 class="display-title">MEMORIA</h1>
+      <p class="opening-quote">“Every life leaves a story.”</p>
+      <button id="enterWorldBtn" class="btn-gold">[ ENTER MY WORLD ]</button>
+    </div>
+    <svg class="deco-svg deco-br" viewBox="0 0 140 140" fill="none">
+      <path d="M70 128 C70 92 48 68 22 52 C48 56 64 70 70 96 C76 70 92 56 118 52 C92 68 70 92 70 128Z" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M70 128 L70 28" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4"/>
+      <circle cx="70" cy="20" r="2.2" stroke="currentColor" stroke-width="0.9"/>
+    </svg>
+  </section>
+
+  <!-- LOCK / SETUP SCREEN -->
+  <section id="lockScreen" class="fullscreen-gate hidden">
+    <div class="lock-card">
+      <svg class="lock-icon" viewBox="0 0 48 48" fill="none">
+        <rect x="11" y="21" width="26" height="19" rx="4" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M16 21V15a8 8 0 0 1 16 0v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="24" cy="30" r="2.2" fill="currentColor"/>
+      </svg>
+      <p class="eyebrow" id="lockModeLabel">ARCHIVE SEALED</p>
+      <h2 class="serif-h2" id="lockHeading">Enter Your Passphrase</h2>
+      <p class="muted small" id="lockSub">Derived with PBKDF2 (250k) & encrypted locally with AES-256-GCM.</p>
+      <input type="password" id="lockPassInput" class="input-line" placeholder="Passphrase (min 6 chars)" autocomplete="current-password" />
+      <input type="password" id="lockConfirmInput" class="input-line hidden" placeholder="Confirm passphrase" autocomplete="new-password" />
+      <button id="lockSubmitBtn" class="btn-gold full-w">Unlock Archive</button>
+      <p id="lockError" class="error-text"></p>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <span class="brand-mark">MEMORIA</span>
+          <button id="collapseSidebarBtn" class="icon-btn" title="Collapse sidebar">⟨</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="globalSearchInput" class="search-input" placeholder="Search the archive..." />
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="home"><span>⌂</span><span class="nav-label">Home</span></button>
+        <button class="nav-item" data-view="letters"><span>✉</span><span class="nav-label">01 · Letters Forward</span></button>
+        <button class="nav-item" data-view="gallery"><span>◫</span><span class="nav-label">02 · Keepsake Gallery</span></button>
+        <button class="nav-item" data-view="little"><span>✦</span><span class="nav-label">03 · Little Things</span></button>
+        <button class="nav-item" data-view="voice"><span>◎</span><span class="nav-label">04 · Voice Notes</span></button>
+        <button class="nav-item" data-view="versions"><span>◒</span><span class="nav-label">05 · Versions of Me</span></button>
+        <button class="nav-item" data-view="dreams"><span>☾</span><span class="nav-label">06 · Dreamscape</span></button>
+        <button class="nav-item" data-view="future"><span>✧</span><span class="nav-label">07 · Dear Future</span></button>
+        <button class="nav-item" data-view="portrait"><span>◈</span><span class="nav-label">08 · Self Portrait</span></button>
+        <button class="nav-item" data-view="world"><span>❖</span><span class="nav-label">09 · The World Within</span></button>
+        <button class="nav-item" data-view="milestones"><span>♛</span><span class="nav-label">10 · Milestones</span></button>
+        <button class="nav-item" data-view="archive"><span>▤</span><span class="nav-label">11 · Memory Archive</span></button>
+        <button class="nav-item" data-view="echoes"><span>♪</span><span class="nav-label">12 · Echoes</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-view="settings"><span>⚙</span><span class="nav-label">Settings</span></button>
+        <button id="manualLockBtn" class="nav-item"><span>⚿</span><span class="nav-label">Lock Now</span></button>
+        <div class="profile-chip">
+          <img id="sidebarAvatar" class="avatar-img" alt="" />
+          <div class="profile-meta">
+            <strong id="sidebarName">Archivist</strong>
+            <span class="muted tiny">Private Vault</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="mobile-bar">
+        <button id="mobileMenuBtn" class="icon-btn">☰</button>
+        <span class="brand-mark">MEMORIA</span>
+        <button id="mobileLockBtn" class="icon-btn">⚿</button>
+      </header>
+
+      <div id="searchResultsPanel" class="card hidden">
+        <div class="row-between">
+          <h3 class="serif-h3">Search Results</h3>
+          <button id="closeSearchBtn" class="btn-ghost small">Close</button>
+        </div>
+        <div id="searchResultsList" class="stack-sm"></div>
+      </div>
+
+      <section id="viewContainer" class="view-container"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* Real client-side encryption: PBKDF2-SHA256 (250,000 iterations) + AES-GCM-256 + IndexedDB */
+    const MemoriaVault = (() => {
+      const DB_NAME = "memoria_vault_db_v1";
+      const DB_VER = 1;
+      let db = null;
+      let masterKey = null;
+
+      const enc = new TextEncoder();
+      const dec = new TextDecoder();
+
+      const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+      const fromB64 = (str) => Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
+
+      function openDB() {
+        if (db) return Promise.resolve(db);
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VER);
+          req.onupgradeneeded = (e) => {
+            const d = e.target.result;
+            if (!d.objectStoreNames.contains("meta")) d.createObjectStore("meta", { keyPath: "id" });
+            if (!d.objectStoreNames.contains("records")) d.createObjectStore("records", { keyPath: "id" });
+          };
+          req.onsuccess = () => { db = req.result; resolve(db); };
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbGet(store, key) {
+        const d = await openDB();
+        return new Promise((res, rej) => {
+          const r = d.transaction(store, "readonly").objectStore(store).get(key);
+          r.onsuccess = () => res(r.result || null);
+          r.onerror = () => rej(r.error);
+        });
+      }
+
+      async function idbPut(store, val) {
+        const d = await openDB();
+        return new Promise((res, rej) => {
+          const r = d.transaction(store, "readwrite").objectStore(store).put(val);
+          r.onsuccess = () => res(val);
+          r.onerror = () => rej(r.error);
+        });
+      }
+
+      async function idbDelete(store, key) {
+        const d = await openDB();
+        return new Promise((res, rej) => {
+          const r = d.transaction(store, "readwrite").objectStore(store).delete(key);
+          r.onsuccess = () => res();
+          r.onerror = () => rej(r.error);
+        });
+      }
+
+      async function idbGetAll(store) {
+        const d = await openDB();
+        return new Promise((res, rej) => {
+          const r = d.transaction(store, "readonly").objectStore(store).getAll();
+          r.onsuccess = () => res(r.result || []);
+          r.onerror = () => rej(r.error);
+        });
+      }
+
+      async function deriveKey(passphrase, saltBytes) {
+        const baseKey = await crypto.subtle.importKey("raw", enc.encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: saltBytes, iterations: 250000, hash: "SHA-256" },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      async function encryptObj(obj) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, masterKey, enc.encode(JSON.stringify(obj)));
+        return { iv: b64(iv), ct: b64(ct) };
+      }
+
+      async function decryptObj(payload) {
+        const pt = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: fromB64(payload.iv) },
+          masterKey,
+          fromB64(payload.ct)
+        );
+        return JSON.parse(dec.decode(pt));
+      }
+
+      async function hasVault() {
+        return Boolean(await idbGet("meta", "auth"));
+      }
+
+      async function setup(passphrase) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        masterKey = await deriveKey(passphrase, salt);
+        const verifier = await encryptObj({ ok: "MEMORIA_OK" });
+        await idbPut("meta", { id: "auth", salt: b64(salt), verifier });
+      }
+
+      async function unlock(passphrase) {
+        const auth = await idbGet("meta", "auth");
+        if (!auth) throw new Error("No vault found.");
+        const candidate = await deriveKey(passphrase, fromB64(auth.salt));
+        masterKey = candidate;
+        try {
+          const check = await decryptObj(auth.verifier);
+          if (check.ok !== "MEMORIA_OK") throw new Error("Invalid");
+          return true;
+        } catch {
+          masterKey = null;
+          return false;
+        }
+      }
+
+      function lock() { masterKey = null; }
+      function isUnlocked() { return Boolean(masterKey); }
+
+      async function saveRecord(type, data) {
+        const id = data.id || `${type}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const record = { ...data, id, type, updatedAt: new Date().toISOString() };
+        const encrypted = await encryptObj(record);
+        await idbPut("records", { id, type, payload: encrypted });
+        return record;
+      }
+
+      async function deleteRecord(id) {
+        await idbDelete("records", id);
+      }
+
+      async function loadAllRecords() {
+        const rows = await idbGetAll("records");
+        const out = [];
+        for (const row of rows) {
+          out.push(await decryptObj(row.payload));
+        }
+        return out;
+      }
+
+      async function exportRawBackup() {
+        const auth = await idbGet("meta", "auth");
+        const records = await idbGetAll("records");
+        return { app: "MEMORIA", version: 1, exportedAt: new Date().toISOString(), auth, records };
+      }
+
+      async function importRawBackup(backup) {
+        if (!backup?.auth || !Array.isArray(backup?.records)) throw new Error("Invalid backup file.");
+        await idbPut("meta", backup.auth);
+        for (const r of backup.records) {
+          await idbPut("records", r);
+        }
+      }
+
+      return { hasVault, setup, unlock, lock, isUnlocked, saveRecord, deleteRecord, loadAllRecords, exportRawBackup, importRawBackup };
+    })();
+
+    const STICKERS = [
+      "✨ A little memory",
+      "☾ Never forget this",
+      "✉ Dear future me",
+      "❖ One for the archives",
+      "♪ Currently obsessed",
+      "✿ A special day",
+      "♡ Just because",
+      "◎ A moment worth keeping"
+    ];
+    const PROMPTS = [
+      "What small detail from today deserves to survive ten years?",
+      "Which version of yourself are you slowly outgrowing?",
+      "Describe a quiet moment that felt unexpectedly heavy or warm.",
+      "What would you tell yourself on a day you wanted to give up?",
+      "What song, scent, or light defines this week?"
+    ];
+    const QUOTES = [
+      "“Memory is the diary that we all carry about with us.”",
+      "“One day you will thank yourself for keeping the quiet moments.”",
+      "“We do not remember days; we remember moments.”",
+      "“Everything we love leaves an echo.”"
+    ];
+
+    let records = [];
+    let prefs = { name: "Archivist", theme: "dark", accent: "#c8a263", fontSize: 15, autoLockMin: 10, avatar: "" };
+    let activeView = "home";
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let inactivityTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const byType = (t) => records.filter((r) => r.type === t).sort((a, b) => new Date(b.date || b.updatedAt) - new Date(a.date || a.updatedAt));
+
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = () => rej(r.error);
+        r.readAsDataURL(file);
+      });
+    }
+
+    function applyPrefs() {
+      document.documentElement.setAttribute("data-theme", prefs.theme || "dark");
+      document.documentElement.style.setProperty("--accent", prefs.accent || "#c8a263");
+      document.documentElement.style.setProperty("--base-size", `${prefs.fontSize || 15}px`);
+      $("sidebarName").textContent = prefs.name || "Archivist";
+      if (prefs.avatar) $("sidebarAvatar").src = prefs.avatar;
+      else $("sidebarAvatar").removeAttribute("src");
+    }
+
+    function resetInactivity() {
+      clearTimeout(inactivityTimer);
+      const mins = Number(prefs.autoLockMin || 10);
+      if (mins > 0 && MemoriaVault.isUnlocked()) {
+        inactivityTimer = setTimeout(() => lockApp("Locked after inactivity."), mins * 60000);
+      }
+    }
+
+    ["click", "keydown", "mousemove", "touchstart"].forEach((ev) => document.addEventListener(ev, resetInactivity));
+
+    async function saveAndRefresh(type, data, msg = "Saved to vault") {
+      const saved = await MemoriaVault.saveRecord(type, data);
+      const i = records.findIndex((r) => r.id === saved.id);
+      if (i >= 0) records[i] = saved;
+      else records.push(saved);
+      toast(msg);
+      renderView();
+    }
+
+    async function removeAndRefresh(id) {
+      await MemoriaVault.deleteRecord(id);
+      records = records.filter((r) => r.id !== id);
+      toast("Removed");
+      renderView();
+    }
+
+    async function openLockGate() {
+      const exists = await MemoriaVault.hasVault();
+      $("openingScreen").classList.add("hidden");
+      $("lockScreen").classList.remove("hidden");
+      $("lockError").textContent = "";
+      $("lockPassInput").value = "";
+      $("lockConfirmInput").value = "";
+      if (!exists) {
+        $("lockModeLabel").textContent = "FIRST-TIME SEAL";
+        $("lockHeading").textContent = "Create Your Passphrase";
+        $("lockConfirmInput").classList.remove("hidden");
+        $("lockSubmitBtn").textContent = "Seal & Enter Vault";
+      } else {
+        $("lockModeLabel").textContent = "ARCHIVE SEALED";
+        $("lockHeading").textContent = "Enter Your Passphrase";
+        $("lockConfirmInput").classList.add("hidden");
+        $("lockSubmitBtn").textContent = "Unlock Archive";
+      }
+    }
+
+    function lockApp(msg) {
+      MemoriaVault.lock();
+      records = [];
+      $("appShell").classList.add("hidden");
+      openLockGate();
+      if (msg) toast(msg);
+    }
+
+    $("enterWorldBtn").onclick = openLockGate;
+    $("manualLockBtn").onclick = () => lockApp("Archive locked");
+    $("mobileLockBtn").onclick = () => lockApp("Archive locked");
+
+    $("lockSubmitBtn").onclick = async () => {
+      const pass = $("lockPassInput").value;
+      const exists = await MemoriaVault.hasVault();
+      if (!exists) {
+        const confirm = $("lockConfirmInput").value;
+        if (pass.length < 6) { $("lockError").textContent = "Use at least 6 characters."; return; }
+        if (pass !== confirm) { $("lockError").textContent = "Passphrases do not match."; return; }
+        await MemoriaVault.setup(pass);
+      } else {
+        const ok = await MemoriaVault.unlock(pass);
+        if (!ok) { $("lockError").textContent = "Incorrect passphrase."; return; }
+      }
+      records = await MemoriaVault.loadAllRecords();
+      const savedPrefs = records.find((r) => r.type === "prefs");
+      if (savedPrefs) prefs = { ...prefs, ...savedPrefs };
+      applyPrefs();
+      $("lockScreen").classList.add("hidden");
+      $("appShell").classList.remove("hidden");
+      resetInactivity();
+      renderView();
+    };
+
+    // Navigation
+    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+      btn.onclick = () => {
+        activeView = btn.dataset.view;
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        $("sidebar").classList.remove("open");
+        renderView();
+      };
+    });
+    $("collapseSidebarBtn").onclick = () => $("sidebar").classList.toggle("collapsed");
+    $("mobileMenuBtn").onclick = () => $("sidebar").classList.toggle("open");
+
+    // Universal Search
+    $("globalSearchInput").oninput = (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const panel = $("searchResultsPanel");
+      if (!q) { panel.classList.add("hidden"); return; }
+      const hits = records.filter((r) => r.type !== "prefs" && JSON.stringify(r).toLowerCase().includes(q));
+      panel.classList.remove("hidden");
+      $("searchResultsList").innerHTML = hits.length
+        ? hits.slice(0, 20).map((h) => `
+          <div class="row-between" style="padding:8px;border-bottom:1px solid var(--border);">
+            <div>
+              <span class="badge">${esc(h.type)}</span>
+              <strong style="margin-left:8px;">${esc(h.title || h.text || h.song || h.prediction || "Entry")}</strong>
+            </div>
+            <button class="btn-ghost tiny" onclick="jumpTo('${esc(h.type)}')">Open</button>
+          </div>`).join("")
+        : `<p class="muted small">No matches in your archive.</p>`;
+    };
+    $("closeSearchBtn").onclick = () => { $("globalSearchInput").value = ""; $("searchResultsPanel").classList.add("hidden"); };
+    window.jumpTo = (type) => {
+      const map = {
+        letter: "letters", keepsake: "gallery", little: "little", voice: "voice",
+        version: "versions", dream: "dreams", prediction: "future", portrait: "portrait",
+        world: "world", milestone: "milestones", memory: "archive", echo: "echoes"
+      };
+      activeView = map[type] || "home";
+      document.querySelectorAll(".nav-item").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === activeView);
+      });
+      $("searchResultsPanel").classList.add("hidden");
+      renderView();
+    };
+
+    function renderCalendar() {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
+      const first = new Date(y, m, 1).getDay();
+      const days = new Date(y, m + 1, 0).getDate();
+      let html = ["S","M","T","W","T","F","S"].map((d) => `<div class="tiny muted">${d}</div>`).join("");
+      for (let i = 0; i < first; i++) html += `<div></div>`;
+      for (let d = 1; d <= days; d++) html += `<div class="cal-day ${d === today ? "today" : ""}">${d}</div>`;
+      return `<div class="cal-grid">${html}</div>`;
+    }
+
+    function stickerPickerHtml() {
+      return `<div class="row">${STICKERS.map((s) => `<label class="sticker"><input type="checkbox" name="stickerPick" value="${esc(s)}" hidden />${esc(s)}</label>`).join("")}</div>`;
+    }
+
+    function getPickedStickers(form) {
+      return [...form.querySelectorAll('input[name="stickerPick"]:checked')].map((x) => x.value);
+    }
+
+    function renderView() {
+      const c = $("viewContainer");
+      if (activeView === "home") return renderHome(c);
+      if (activeView === "letters") return renderLetters(c);
+      if (activeView === "gallery") return renderGallery(c);
+      if (activeView === "little") return renderLittle(c);
+      if (activeView === "voice") return renderVoice(c);
+      if (activeView === "versions") return renderVersions(c);
+      if (activeView === "dreams") return renderDreams(c);
+      if (activeView === "future") return renderFuture(c);
+      if (activeView === "portrait") return renderPortrait(c);
+      if (activeView === "world") return renderWorld(c);
+      if (activeView === "milestones") return renderMilestones(c);
+      if (activeView === "archive") return renderArchive(c);
+      if (activeView === "echoes") return renderEchoes(c);
+      if (activeView === "settings") return renderSettings(c);
+    }
+
+    function renderHome(c) {
+      const now = new Date();
+      const memories = byType("memory").concat(byType("keepsake"), byType("little"));
+      const randMem = memories.length ? memories[Math.floor(Math.random() * memories.length)] : null;
+      const echoes = byType("echo");
+      const featured = echoes[0] || null;
+      c.innerHTML = `
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">${now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</p>
+            <h2 class="serif-h2">Welcome back, ${esc(prefs.name)}.</h2>
+            <p class="muted small">${QUOTES[Math.floor(Math.random() * QUOTES.length)]}</p>
+          </div>
+          <div class="row">
+            <button class="btn-ghost" onclick="jumpTo('letter')">+ Letter</button>
+            <button class="btn-ghost" onclick="jumpTo('little')">+ Little Thing</button>
+            <button class="btn-solid" onclick="jumpTo('memory')">+ Memory</button>
+          </div>
+        </div>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="card"><p class="eyebrow">Entries</p><p class="serif-h2">${records.filter((r) => r.type !== "prefs").length}</p></div>
+          <div class="card"><p class="eyebrow">Memories</p><p class="serif-h2">${memories.length}</p></div>
+          <div class="card"><p class="eyebrow">Voice Notes</p><p class="serif-h2">${byType("voice").length}</p></div>
+          <div class="card"><p class="eyebrow">Milestones</p><p class="serif-h2">${byType("milestone").length}</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="stack">
+            <div class="card">
+              <p class="eyebrow">Daily Prompt</p>
+              <p class="serif-h3" style="margin-top:6px;">${PROMPTS[now.getDate() % PROMPTS.length]}</p>
+            </div>
+            <div class="card">
+              <p class="eyebrow">Random Saved Memory</p>
+              ${randMem ? `<h3 class="serif-h3">${esc(randMem.title || randMem.caption || "Untitled")}</h3><p class="muted small">${esc(randMem.body || randMem.text || "")}</p>` : `<p class="muted small">Save a memory or little thing to see it resurface here.</p>`}
+            </div>
+            <div class="card">
+              <p class="eyebrow">Echoes · Featured Track</p>
+              ${featured ? `<h3 class="serif-h3">${esc(featured.song)} — ${esc(featured.artist)}</h3>${featured.link ? `<a href="${esc(featured.link)}" target="_blank" rel="noopener" class="btn-ghost small" style="margin-top:8px;display:inline-block;">Open Track ↗</a>` : ""}` : `<p class="muted small">Add a song in Echoes to pin your soundtrack here.</p>`}
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <p class="eyebrow">${now.toLocaleString(undefined, { month: "long", year: "numeric" })}</p>
+              ${renderCalendar()}
+            </div>
+            <div class="card">
+              <p class="eyebrow">Recent Timeline</p>
+              <div class="stack-sm" style="margin-top:8px;">
+                ${byType("memory").concat(byType("milestone")).slice(0, 4).map((x) => `<div class="row-between"><span>${esc(x.title)}</span><span class="tiny muted">${esc(x.date || "")}</span></div>`).join("") || `<p class="muted small">Your story begins here.</p>`}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderLetters(c) {
+      const list = byType("letter");
+      const today = new Date().toISOString().slice(0, 10);
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">01 · Time Capsule</p><h2 class="serif-h2">Letters Forward</h2></div></div>
+        <form id="letterForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-2">
+            <input class="input" name="title" placeholder="Letter title" required />
+            <input class="input" type="date" name="openDate" required />
+          </div>
+          <textarea name="body" placeholder="Dear future me..." required></textarea>
+          <div class="row-between">
+            <input type="file" name="photo" accept="image/*" class="input" style="max-width:260px;" />
+            <button class="btn-solid" type="submit">Seal Letter</button>
+          </div>
+        </form>
+        <div class="grid-2">
+          ${list.map((l) => {
+            const locked = l.openDate > today;
+            const daysLeft = Math.max(0, Math.ceil((new Date(l.openDate) - new Date()) / 86400000));
+            return `<div class="card stack-sm">
+              <div class="row-between"><span class="badge">${locked ? `Opens in ${daysLeft}d (${esc(l.openDate)})` : `Opened · ${esc(l.openDate)}`}</span><button class="btn-danger" onclick="removeAndRefresh('${l.id}')">Delete</button></div>
+              <h3 class="serif-h3">${esc(l.title)}</h3>
+              ${locked ? `<p class="muted small">This letter remains sealed until ${esc(l.openDate)}.</p>` : `<p>${esc(l.body)}</p>${l.photo ? `<img src="${l.photo}" style="max-width:100%;border-radius:8px;margin-top:8px;" />` : ""}`}
+            </div>`;
+          }).join("")}
+        </div>`;
+      $("letterForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const photoFile = f.photo.files[0];
+        await saveAndRefresh("letter", {
+          title: f.title.value, openDate: f.openDate.value, body: f.body.value,
+          date: today, photo: photoFile ? await fileToDataUrl(photoFile) : ""
+        }, "Letter sealed");
+      };
+    }
+
+    function renderGallery(c) {
+      const list = byType("keepsake");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">02 · Scrapbook</p><h2 class="serif-h2">The Keepsake Gallery</h2></div></div>
+        <form id="galForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-3">
+            <input class="input" name="caption" placeholder="Caption" required />
+            <input class="input" name="album" placeholder="Album (e.g. Summer)" />
+            <input class="input" name="location" placeholder="Location" />
+          </div>
+          <div class="grid-2">
+            <input class="input" name="people" placeholder="People tagged" />
+            <input class="input" type="file" name="media" accept="image/*,video/*" required />
+          </div>
+          ${stickerPickerHtml()}
+          <div class="row-between"><span class="tiny muted">Click stickers to attach</span><button class="btn-solid" type="submit">Add Keepsake</button></div>
+        </form>
+        <div class="grid-3">
+          ${list.map((k) => `<div class="polaroid">
+            ${k.mediaType?.startsWith("video/") ? `<video src="${k.media}" controls></video>` : `<img src="${k.media}" alt="" />`}
+            <p style="font-family:var(--font-serif);font-size:1.1rem;margin-top:8px;">${esc(k.caption)}</p>
+            <p class="tiny" style="color:#6b5f52;">${esc(k.album || "Archive")} · ${esc(k.location || "")}</p>
+            <div>${(k.stickers || []).map((s) => `<span class="sticker" style="color:#5c4520;border-color:#8c6a32;">${esc(s)}</span>`).join("")}</div>
+            <button class="btn-danger" style="margin-top:8px;" onclick="removeAndRefresh('${k.id}')">Remove</button>
+          </div>`).join("")}
+        </div>`;
+      $("galForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const file = f.media.files[0];
+        if (!file) return;
+        await saveAndRefresh("keepsake", {
+          caption: f.caption.value, album: f.album.value, location: f.location.value,
+          people: f.people.value, media: await fileToDataUrl(file), mediaType: file.type,
+          stickers: getPickedStickers(f), date: new Date().toISOString().slice(0, 10)
+        });
+      };
+    }
+
+    function renderLittle(c) {
+      const list = byType("little");
+      c.innerHTML = `
+        <div class="page-header">
+          <div><p class="eyebrow">03 · The Jar</p><h2 class="serif-h2">Little Things</h2></div>
+          <button id="shakeJarBtn" class="btn-gold">Pull Random Note</button>
+        </div>
+        <form id="littleForm" class="card stack" style="margin-bottom:18px;">
+          <textarea name="text" placeholder="A tiny moment, overheard quote, or fleeting joy..." required></textarea>
+          <div class="row-between">
+            <select name="category" style="max-width:200px;"><option>Moment</option><option>Conversation</option><option>Observation</option><option>Gratitude</option></select>
+            <button class="btn-solid" type="submit">Drop in Jar</button>
+          </div>
+        </form>
+        <div class="grid-3">
+          ${list.map((n) => `<div class="card stack-sm"><div class="row-between"><span class="badge">${esc(n.category)}</span><span class="tiny muted">${esc(n.date)}</span></div><p>${esc(n.text)}</p><button class="btn-danger" onclick="removeAndRefresh('${n.id}')">Delete</button></div>`).join("")}
+        </div>`;
+      $("shakeJarBtn").onclick = () => {
+        if (!list.length) return toast("Your jar is empty.");
+        const r = list[Math.floor(Math.random() * list.length)];
+        alert(`From ${r.date} (${r.category}):\n\n"${r.text}"`);
+      };
+      $("littleForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("little", { text: f.text.value, category: f.category.value, date: new Date().toISOString().slice(0, 10) });
+      };
+    }
+
+    function renderVoice(c) {
+      const list = byType("voice");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">04 · Audio Diary</p><h2 class="serif-h2">Voice Notes</h2></div></div>
+        <div class="card stack" style="margin-bottom:18px;">
+          <div class="grid-2">
+            <input id="voiceTitle" class="input" placeholder="Recording title" />
+            <input id="voiceDesc" class="input" placeholder="Short note..." />
+          </div>
+          <div class="row">
+            <button id="recStartBtn" class="btn-solid">● Record Audio</button>
+            <button id="recStopBtn" class="btn-danger hidden">■ Stop & Save</button>
+            <input id="voiceUpload" type="file" accept="audio/*" class="input" style="max-width:260px;" />
+          </div>
+        </div>
+        <div class="stack">
+          ${list.map((v) => `<div class="card stack-sm"><div class="row-between"><div><h3 class="serif-h3">${esc(v.title)}</h3><p class="tiny muted">${esc(v.date)} · ${esc(v.desc || "")}</p></div><button class="btn-danger" onclick="removeAndRefresh('${v.id}')">Delete</button></div><audio controls src="${v.audio}" style="width:100%;"></audio></div>`).join("")}
+        </div>`;
+      $("recStartBtn").onclick = async () => {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (ev) => recordedChunks.push(ev.data);
+          mediaRecorder.onstop = async () => {
+            const blob = new Blob(recordedChunks, { type: "audio/webm" });
+            stream.getTracks().forEach((t) => t.stop());
+            await saveAndRefresh("voice", {
+              title: $("voiceTitle").value || "Untitled Voice Note",
+              desc: $("voiceDesc").value || "",
+              audio: await fileToDataUrl(blob),
+              date: new Date().toISOString().slice(0, 10)
+            });
+          };
+          mediaRecorder.start();
+          $("recStartBtn").classList.add("hidden");
+          $("recStopBtn").classList.remove("hidden");
+          toast("Recording...");
+        } catch { toast("Microphone permission denied."); }
+      };
+      $("recStopBtn").onclick = () => {
+        if (mediaRecorder) mediaRecorder.stop();
+        $("recStopBtn").classList.add("hidden");
+        $("recStartBtn").classList.remove("hidden");
+      };
+      $("voiceUpload").onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        await saveAndRefresh("voice", {
+          title: $("voiceTitle").value || f.name, desc: $("voiceDesc").value || "",
+          audio: await fileToDataUrl(f), date: new Date().toISOString().slice(0, 10)
+        });
+      };
+    }
+
+    function renderVersions(c) {
+      const list = byType("version");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">05 · Then vs Now</p><h2 class="serif-h2">Versions of Me</h2></div></div>
+        <form id="verForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-2"><input class="input" name="title" placeholder="Chapter (e.g. Late 2026)" required /><input class="input" type="date" name="date" required /></div>
+          <textarea name="changed" placeholder="Things that changed..."></textarea>
+          <textarea name="stayed" placeholder="Things that stayed..."></textarea>
+          <button class="btn-solid" type="submit">Save Snapshot</button>
+        </form>
+        <div class="grid-2">${list.map((v) => `<div class="card stack-sm"><div class="row-between"><h3 class="serif-h3">${esc(v.title)}</h3><span class="badge">${esc(v.date)}</span></div><p class="small"><strong>Changed:</strong> ${esc(v.changed)}</p><p class="small"><strong>Stayed:</strong> ${esc(v.stayed)}</p><button class="btn-danger" onclick="removeAndRefresh('${v.id}')">Delete</button></div>`).join("")}</div>`;
+      $("verForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("version", { title: f.title.value, date: f.date.value, changed: f.changed.value, stayed: f.stayed.value });
+      };
+    }
+
+    function renderDreams(c) {
+      const list = byType("dream");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">06 · Night Archive</p><h2 class="serif-h2">Dreamscape</h2></div></div>
+        <form id="dreamForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-3"><input class="input" name="title" placeholder="Dream title" required /><input class="input" name="mood" placeholder="Mood (e.g. eerie, warm)" /><label class="row small"><input type="checkbox" name="recurring" /> Recurring</label></div>
+          <textarea name="body" placeholder="Describe the dream before it fades..." required></textarea>
+          <button class="btn-solid" type="submit">Record Dream</button>
+        </form>
+        <div class="grid-2">${list.map((d) => `<div class="card stack-sm"><div class="row-between"><h3 class="serif-h3">${esc(d.title)}</h3><span class="badge">${d.recurring ? "Recurring" : esc(d.mood || "Dream")}</span></div><p class="small">${esc(d.body)}</p><button class="btn-danger" onclick="removeAndRefresh('${d.id}')">Delete</button></div>`).join("")}</div>`;
+      $("dreamForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("dream", { title: f.title.value, mood: f.mood.value, recurring: f.recurring.checked, body: f.body.value, date: new Date().toISOString().slice(0, 10) });
+      };
+    }
+
+    function renderFuture(c) {
+      const list = byType("prediction");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">07 · Predictions</p><h2 class="serif-h2">Dear Future</h2></div></div>
+        <form id="predForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-2"><input class="input" name="prediction" placeholder="My prediction..." required /><input class="input" type="date" name="revisitDate" required /></div>
+          <button class="btn-solid" type="submit">Lock Prediction</button>
+        </form>
+        <div class="grid-2">${list.map((p) => `<div class="card stack-sm">
+          <div class="row-between"><span class="badge">${esc(p.status)}</span><span class="tiny muted">Revisit ${esc(p.revisitDate)}</span></div>
+          <p>${esc(p.prediction)}</p>
+          <div class="row">
+            <button class="btn-ghost tiny" onclick="updatePred('${p.id}','Happened')">Happened</button>
+            <button class="btn-ghost tiny" onclick="updatePred('${p.id}','Did not happen')">Didn't happen</button>
+            <button class="btn-danger" onclick="removeAndRefresh('${p.id}')">Delete</button>
+          </div>
+        </div>`).join("")}</div>`;
+      $("predForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("prediction", { prediction: f.prediction.value, revisitDate: f.revisitDate.value, status: "Pending", date: new Date().toISOString().slice(0, 10) });
+      };
+    }
+    window.updatePred = async (id, status) => {
+      const item = records.find((r) => r.id === id);
+      if (item) await saveAndRefresh("prediction", { ...item, status }, "Status updated");
+    };
+
+    function renderPortrait(c) {
+      const p = records.find((r) => r.type === "portrait") || {};
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">08 · The Museum of Me</p><h2 class="serif-h2">Self Portrait</h2></div></div>
+        <form id="portForm" class="card stack">
+          <div class="grid-2">
+            <textarea name="about" placeholder="About me...">${esc(p.about)}</textarea>
+            <textarea name="favorites" placeholder="Favourite things, places, people...">${esc(p.favorites)}</textarea>
+            <textarea name="values" placeholder="Values, beliefs, traits...">${esc(p.values)}</textarea>
+            <textarea name="obsessions" placeholder="Current obsessions, habits & quirks...">${esc(p.obsessions)}</textarea>
+          </div>
+          <button class="btn-solid" type="submit">Update Self Portrait</button>
+        </form>`;
+      $("portForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("portrait", { id: p.id, about: f.about.value, favorites: f.favorites.value, values: f.values.value, obsessions: f.obsessions.value });
+      };
+    }
+
+    function renderWorld(c) {
+      const list = byType("world");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">09 · Personal Encyclopedia</p><h2 class="serif-h2">The World Within</h2></div></div>
+        <form id="worldForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-3"><input class="input" name="title" placeholder="Entry title" required /><input class="input" name="category" placeholder="Category" /><input class="input" name="link" placeholder="Reference link (optional)" /></div>
+          <textarea name="body" placeholder="Notes, facts, observations..." required></textarea>
+          <button class="btn-solid" type="submit">Save Entry</button>
+        </form>
+        <div class="grid-2">${list.map((w) => `<div class="card stack-sm"><div class="row-between"><h3 class="serif-h3">${esc(w.title)}</h3><span class="badge">${esc(w.category || "Note")}</span></div><p class="small">${esc(w.body)}</p>${w.link ? `<a href="${esc(w.link)}" target="_blank" rel="noopener" class="tiny" style="color:var(--accent);">Open Link ↗</a>` : ""}<button class="btn-danger" onclick="removeAndRefresh('${w.id}')">Delete</button></div>`).join("")}</div>`;
+      $("worldForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("world", { title: f.title.value, category: f.category.value, link: f.link.value, body: f.body.value, date: new Date().toISOString().slice(0, 10) });
+      };
+    }
+
+    function renderMilestones(c) {
+      const list = byType("milestone");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">10 · Achievement Vault</p><h2 class="serif-h2">Milestones</h2></div></div>
+        <form id="mileForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-3"><input class="input" name="title" placeholder="Milestone title" required /><input class="input" type="date" name="date" required /><input class="input" name="category" placeholder="Category" /></div>
+          <textarea name="body" placeholder="Why this mattered..."></textarea>
+          <button class="btn-solid" type="submit">Save Milestone</button>
+        </form>
+        <div class="stack">${list.map((m) => `<div class="card row-between"><div><p class="eyebrow">${esc(m.date)} · ${esc(m.category || "Milestone")}</p><h3 class="serif-h3">${esc(m.title)}</h3><p class="muted small">${esc(m.body)}</p></div><button class="btn-danger" onclick="removeAndRefresh('${m.id}')">Delete</button></div>`).join("")}</div>`;
+      $("mileForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("milestone", { title: f.title.value, date: f.date.value, category: f.category.value, body: f.body.value });
+      };
+    }
+
+    function renderArchive(c) {
+      const list = byType("memory");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">11 · Memory Cabinet</p><h2 class="serif-h2">Memory Archive</h2></div></div>
+        <form id="memForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-3"><input class="input" name="title" placeholder="Memory title" required /><input class="input" type="date" name="date" required /><input class="input" name="location" placeholder="Location" /></div>
+          <textarea name="body" placeholder="Preserve the full story..." required></textarea>
+          ${stickerPickerHtml()}
+          <button class="btn-solid" type="submit">Archive Memory</button>
+        </form>
+        <div class="grid-2">${list.map((m) => `<div class="card stack-sm"><div class="row-between"><span class="badge">${esc(m.date)} · ${esc(m.location || "")}</span><button class="btn-danger" onclick="removeAndRefresh('${m.id}')">Delete</button></div><h3 class="serif-h3">${esc(m.title)}</h3><p class="small">${esc(m.body)}</p><div>${(m.stickers || []).map((s) => `<span class="sticker">${esc(s)}</span>`).join("")}</div></div>`).join("")}</div>`;
+      $("memForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("memory", { title: f.title.value, date: f.date.value, location: f.location.value, body: f.body.value, stickers: getPickedStickers(f) });
+      };
+    }
+
+    function renderEchoes(c) {
+      const list = byType("echo");
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">12 · Personal Soundtrack</p><h2 class="serif-h2">Echoes</h2></div></div>
+        <form id="echoForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-3"><input class="input" name="song" placeholder="Song title" required /><input class="input" name="artist" placeholder="Artist" required /><input class="input" name="link" placeholder="Spotify / YouTube link" /></div>
+          <textarea name="note" placeholder="Why this song matters or who it reminds you of..."></textarea>
+          <button class="btn-solid" type="submit">Save Track</button>
+        </form>
+        <div class="grid-3">${list.map((s) => `<div class="card stack-sm"><h3 class="serif-h3">${esc(s.song)}</h3><p class="muted small">${esc(s.artist)}</p><p class="small">${esc(s.note)}</p><div class="row-between">${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener" class="btn-ghost tiny">Listen ↗</a>` : `<span></span>`}<button class="btn-danger" onclick="removeAndRefresh('${s.id}')">Delete</button></div></div>`).join("")}</div>`;
+      $("echoForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await saveAndRefresh("echo", { song: f.song.value, artist: f.artist.value, link: f.link.value, note: f.note.value, date: new Date().toISOString().slice(0, 10) });
+      };
+    }
+
+    function renderSettings(c) {
+      c.innerHTML = `
+        <div class="page-header"><div><p class="eyebrow">Preferences & Vault</p><h2 class="serif-h2">Settings</h2></div></div>
+        <form id="prefForm" class="card stack" style="margin-bottom:18px;">
+          <div class="grid-2">
+            <label class="stack-sm small">Display Name<input class="input" name="name" value="${esc(prefs.name)}" /></label>
+            <label class="stack-sm small">Theme<select name="theme"><option value="dark" ${prefs.theme === "dark" ? "selected" : ""}>Dark Editorial</option><option value="light" ${prefs.theme === "light" ? "selected" : ""}>Warm Light</option></select></label>
+            <label class="stack-sm small">Accent Colour<input class="input" type="color" name="accent" value="${esc(prefs.accent)}" style="height:44px;padding:4px;" /></label>
+            <label class="stack-sm small">Auto-Lock (minutes, 0 = off)<input class="input" type="number" name="autoLockMin" value="${prefs.autoLockMin}" /></label>
+            <label class="stack-sm small">Font Size (px)<input class="input" type="number" name="fontSize" min="13" max="19" value="${prefs.fontSize}" /></label>
+            <label class="stack-sm small">Profile Photo<input class="input" type="file" name="avatar" accept="image/*" /></label>
+          </div>
+          <button class="btn-solid" type="submit">Save Preferences</button>
+        </form>
+        <div class="card row-between">
+          <div><h3 class="serif-h3">Encrypted Backup & Restore</h3><p class="muted small">Downloads the raw AES-256-GCM encrypted vault. Keep this file private.</p></div>
+          <div class="row">
+            <button id="exportVaultBtn" class="btn-gold">Export Encrypted Backup</button>
+            <label class="btn-ghost" style="cursor:pointer;">Restore Backup<input id="importVaultInput" type="file" accept=".json" hidden /></label>
+          </div>
+        </div>`;
+      $("prefForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const av = f.avatar.files[0];
+        prefs = {
+          ...prefs, name: f.name.value, theme: f.theme.value, accent: f.accent.value,
+          autoLockMin: Number(f.autoLockMin.value), fontSize: Number(f.fontSize.value),
+          avatar: av ? await fileToDataUrl(av) : prefs.avatar
+        };
+        await saveAndRefresh("prefs", { ...prefs, id: "memoria_prefs" }, "Preferences saved");
+        applyPrefs();
+      };
+      $("exportVaultBtn").onclick = async () => {
+        const data = await MemoriaVault.exportRawBackup();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+        a.download = `memoria-encrypted-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        toast("Encrypted backup downloaded");
+      };
+      $("importVaultInput").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const json = JSON.parse(await file.text());
+          await MemoriaVault.importRawBackup(json);
+          toast("Backup restored. Please unlock again.");
+          lockApp();
+        } catch { toast("Invalid backup file."); }
+      };
+    }
+  </script>
+</body>
+</html>
